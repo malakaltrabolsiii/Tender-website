@@ -1,0 +1,118 @@
+﻿@{
+    Layout = "~/Views/Shared/_LayoutEntity.cshtml";
+}
+@model TenderWebsite.Models.Tender
+
+<!-- المحتوى الرئيسي -->
+<main class="main-content">
+    <div class="content-header">
+        <h2>إنشاء مناقصة جديدة</h2>
+        <p>املأ النموذج أدناه لإنشاء مناقصة جديدة</p>
+    </div>
+
+    <!-- نموذج إنشاء المناقصة -->
+    <div class="form-container">
+        <form action="/Entity/AddTender" method="post" class="tender-form">
+            <!-- المعلومات الأساسية -->
+            <div class="form-section">
+                <h3 class="section-title">المعلومات الأساسية</h3>
+                <div class="form-row">
+                <div class="form-group">
+                    <label for="tenderTitle" class="form-label">
+                        عنوان المناقصة *
+                    </label>
+                    @Html.TextBoxFor(model => model.Title, new { @placeholder = "ادخل عنوان المناقصة", @required = true, @class= "form-input"})
+
+                </div>
+
+                <div class="form-group">
+                    <label for="tenderDescription" class="form-label">
+                        وصف المناقصة *
+                    </label>
+                    
+                    @Html.TextAreaFor(model => model.Description, new { @placeholder = "ادخل وصف المناقصة", @required = true, @class = "form-input" })
+                    
+                </div>
+
+              
+                    <div class="form-group">
+                        <label for="tenderCategory" class="form-label">
+                            فئة المناقصة *
+                        </label>
+                      
+                        @Html.DropDownListFor(Model => Model.type,
+
+                                 new SelectList(new[]
+                                 {
+
+                        new {Value = "", Text = "اختر فئة المناقصة"},
+                        new {Value = "تكنولوجيا المعلومات", Text = "تكنولوجيا المعلومات"},
+                        new {Value = "إنشاءات ومقاولات", Text = "إنشاءات ومقاولات"},
+                        new {Value = "خدمات", Text = "خدمات"},
+                        new {Value = "توريدات", Text = "توريدات"},
+                        new {Value = "صيانة وتشغيل", Text = "صيانة"},
+                        }, "Value", "Text"),
+                                                new { @class = "form-input", @required = "required" })
+                    </div>
+
+
+                </div>
+            </div>
+
+            <!-- التفاصيل الزمنية -->
+            <div class="form-section">
+                <h3 class="section-title">التفاصيل الزمنية</h3>
+
+                <div class="form-row">
+                    
+
+                    <div class="form-group">
+                        <label for="tenderDuration" class="form-label">
+                            المدة الزمنية (أيام) *
+                        </label>
+                       
+                        @Html.DropDownListFor(Model => Model.TimeFrame,
+
+                                 new SelectList(new[]
+                                 {
+
+                        new {Value = "", Text = "اختر المدة الزمنية للتنفيذ"},
+                        new {Value = "30", Text = "30 يوم"},
+                        new {Value = "45", Text = "45 يوم"},
+                        new {Value = "60", Text = "60 يوم"},
+                        new {Value = "90", Text = "90 يوم"},
+                        new {Value = "120", Text = "120 يوم"},
+                        }, "Value", "Text"),
+                                                new { @class = "form-input", @required = "required" })
+                    </div>
+              
+
+                <div class="form-group"> 
+                    <label for="tenderDeadline" class="form-label">
+                            آخر موعد للتقديم  *
+                    </label>
+                    @Html.TextBoxFor(model => model.LastSendDate, new {Type="date", @required = true, @class = "form-input" })
+
+
+                </div>
+
+                </div>
+            </div>
+
+
+
+          
+            <!-- أزرار الإجراء -->
+            <div class="form-actions">
+                <a href="" class="btn-secondary" >
+                    إلغاء
+                </a>
+               
+                <button type="submit" class="btn-primary">
+                    نشر المناقصة
+                </button>
+            </div>
+            @ViewData["message"]  
+        </form>
+    </div>
+</main>

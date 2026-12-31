@@ -1,0 +1,82 @@
+﻿@{
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+ 
+@model TenderWebsite.Models.User
+
+<!-- قسم إنشاء حساب -->
+<section class="register-page">
+    <div class="container">
+        <div class="register-header">
+            <h1>إنشاء حساب جديد</h1>
+            <p>املأ النموذج أدناه لإنشاء حساب جديد والمشاركة في المناقصات</p>
+        </div>
+
+        <div class="register-form-container">
+            <form  action="/Home/SaveAccount" method="post" class="register-form">
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="entityName">اسم الجهة/الشركة</label>
+                       
+                        @Html.TextBoxFor(model => model.Name, new {  @placeholder = "ادخل اسم الجهة/الشركة", @required = true, @class = "form-control" })
+                    </div>
+                    <div class="form-group">
+                        <label for="email">البريد الإلكتروني</label>
+                       
+                        @Html.TextBoxFor(model => model.Email, new { @placeholder = "ادخل البريد الإلكتروني",@Type="email", @required = true, @class = "form-control" })
+                    </div>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="password">كلمة المرور</label>
+                        @Html.PasswordFor(model => model.Password, new {  @placeholder = "ادخل كلمة المرور", @required = true, @class = "form-control" })
+                    </div>
+                    <div class="form-group">
+                        <label for="password">تأكيد كلمة المرور</label>
+                        @Html.PasswordFor(model => model.Password, new { @placeholder = "ادخل تأكيد كلمة المرور", @required = true, @class = "form-control" })
+                    </div>
+
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="userType">نوع الصلاحية</label>
+                       
+                        @Html.DropDownListFor(Model => Model.UserType, 
+                        
+                        new SelectList(new[]
+                        {
+
+                        new {Value = "", Text = "اختر نوع الصلاحية"},
+                        new {Value = "Company", Text = "شركة"},
+                        new {Value = "Entity", Text = "جهة"},
+                        }, "Value", "Text"),
+                        new { @class = "form-control", @required = "required"})
+    
+                        
+                    </div>
+                    <div class="form-group">
+                        <label for="entityName">رقم الهاتف</label>
+                        @Html.TextBoxFor(model => model.Phone, new { @placeholder = "ادخل رقم الهاتف", @required = true, @class = "form-control" })
+                    </div>
+                </div>
+
+                
+
+
+
+                <button type="submit" class="submit-btn">إرسال طلب التسجيل</button>
+            </form>
+
+            <div  class="message">
+                @ViewData["message"] 
+            </div>
+
+            <div class="login-link">
+                <p>هل لديك حساب بالفعل؟ <a href="/Home/LoginPage">سجل الدخول من هنا</a></p>
+            </div>
+        </div>
+    </div>
+</section>

@@ -1,0 +1,107 @@
+﻿@model IEnumerable<TenderWebsite.Models.Tender>
+@{
+    Layout = "~/Views/Shared/_LayoutCompany.cshtml";
+}
+
+
+
+<!-- المحتوى الرئيسي -->
+<main class="main-content">
+    <div class="content-header">
+        <h2>المناقصات المتاحة</h2>
+        <p>استعرض المناقصات المتاحة وقم بتقديم عروضك</p>
+    </div>
+
+    <!-- أدوات البحث والتصفية -->
+    <div class="management-tools">
+       
+        <div class="filter-options">
+            <select id="TypeFilter" onchange="filterTenders()">
+                <option value="">جميع الفئات</option>
+                <option value="technology">تكنولوجيا المعلومات</option>
+                <option value="construction">إنشاءات ومقاولات</option>
+                <option value="services">خدمات</option>
+                <option value="supplies">توريدات</option>
+                <option value="maintenance">صيانة</option>
+            </select>
+           
+        </div>
+    </div>
+
+    <!-- قائمة المناقصات -->
+    <div class="tenders-grid" id="tendersGrid">
+        <!-- المناقصات ستظهر هنا -->
+
+        @foreach (var tender in Model ) {
+            <div class="tender-card" data-status="@(
+             tender.type == "تكنولوجيا المعلومات" ? "technology" :
+              tender.type == "إنشاءات ومقاولات" ? "construction" :
+              tender.type == "خدمات" ? "services" :
+             
+              tender.type == "توريدات" ? "supplies" :
+              tender.type == "صيانة" ? "maintenance" :
+             ""
+)">
+
+
+                <div class="tender-card-header">
+                    <h3 class="tender-card-title">@tender.Title</h3>
+                    @if (tender.TenderStatus == "نشطة"){
+                        <span class="status status-active">نشطة</span>
+                       }
+                    
+                </div>
+
+               
+
+                <div class="tender-card-description">
+                   @tender.Description
+                </div>
+
+                <div class="tender-card-details">
+
+                    <div class="tender-detail-item">
+                        <span class="tender-detail-label">فئة المناقصة</span>
+                        <span class="tender-detail-value">@tender.type</span>
+                    </div>
+                   
+                    <div class="tender-detail-item">
+                        <span class="tender-detail-label">المدة الزمنية للتنفيذ</span>
+                        <span class="tender-detail-value">@tender.TimeFrame</span>
+                    </div>
+                   
+                    <div class="tender-detail-item">
+                        <span class="tender-detail-label">آخر موعد للتقديم</span>
+                        <span class="tender-detail-value">@tender.LastSendDate</span>
+                    </div>
+                </div>
+
+                <div class="tender-card-actions">
+
+                    <a href="/Company/CreateOffer?TenderId=@tender.TenderId" class="btn-submit-offer">
+                        تقديم عرض
+                    </a>
+                </div>
+            </div>
+
+        }
+    </div>
+
+    <script>
+        function filterTenders() {
+            var selectedType = document.getElementById("TypeFilter").value;
+            var tenders = document.querySelectorAll(".tender-card");
+
+            tenders.forEach(function(tender) {
+                var tendertype = tender.getAttribute("data-status");
+
+                if (selectedType === "" || tendertype === selectedType) {
+                    tender.style.display = "block";
+                } else {
+                    tender.style.display = "none";
+                }
+            });
+        }
+    </script>
+
+</main>

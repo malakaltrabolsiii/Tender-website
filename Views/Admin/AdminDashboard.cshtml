@@ -1,0 +1,71 @@
+﻿@model IEnumerable<TenderWebsite.Models.Tender>
+@{
+    Layout = "~/Views/Shared/_LayoutAdmin.cshtml";
+}
+
+<!-- لوحة تحكم مدير النظام -->
+<section class="admin-dashboard">
+    <div class="container">
+        <div class="admin-header">
+            <h1>لوحة تحكم مدير النظام</h1>
+            <p>مرحباً بك في لوحة التحكم، يمكنك إدارة المناقصات والمستخدمين من هنا</p>
+        </div>
+
+       
+
+        <!-- أقسام لوحة التحكم -->
+        <div class="admin-sections">
+            <!-- قسم إدارة المناقصات -->
+
+
+
+            <div class="admin-section">
+                <div class="section-header">
+                    <h2>
+                        <div class="stat-icon">📊</div>
+                        <div class="stat-info">
+                            <h3>المناقصات النشطة</h3>
+                           
+                        </div>
+                    </h2>
+                    <button class="btn-primary" onclick="location.href='/Admin/ViewTenders'">عرض الكل</button>
+                </div>
+               
+      
+            </div>
+                
+            <!-- قسم إدارة المستخدمين -->
+            <div class="admin-section">
+                <div class="section-header">
+                    <h2>
+                        <div class="stat-icon">👥</div>
+                        <div class="stat-info">
+                            <h3>المستخدمين المسجلين</h3>
+                          
+                        </div>
+                    </h2>
+                    <button class="btn-primary" onclick="location.href='/Admin/AccountManagement'">إدارة الحسابات</button>
+                </div>
+
+            </div>
+
+            <!-- قسم إضافة أدمن -->
+            <div class="admin-section">
+                <div class="section-header">
+                    <h2>
+                        <div class="stat-icon">👤➕</div>
+                        <div class="stat-info">
+                            <h3>إضافة مدير النظام</h3>
+
+                        </div>
+                    </h2>
+                    <button class="btn-primary" onclick="location.href='/Admin/AddAdmin'">إضافة</button>
+                </div>
+
+            </div>
+
+        </div>
+
+
+    </div>
+</section>

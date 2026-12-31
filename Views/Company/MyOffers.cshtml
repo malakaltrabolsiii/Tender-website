@@ -1,0 +1,131 @@
+﻿ @model IEnumerable<TenderWebsite.Models.Bid> 
+@{
+    Layout = "~/Views/Shared/_LayoutCompany.cshtml";
+}
+
+<!-- المحتوى الرئيسي -->
+<main class="main-content">
+    <div class="content-header">
+        <h2>عروضي</h2>
+        <p>عرض ومتابعة جميع العروض التي قمت بتقديمها</p>
+    </div>
+
+
+    <!-- أدوات البحث والتصفية -->
+    <div class="management-tools">
+        
+        <div class="filter-options">
+            <select id="statusFilter" onchange="filterOffers()">
+                <option value="">جميع الحالات</option>
+                <option value="under_review">قيد المراجعة</option>
+                <option value="accepted">مقبول</option>
+                <option value="rejected">مرفوض</option>
+             
+            </select>
+          
+        </div>
+    </div>
+
+    <!-- قائمة العروض -->
+    @if (Model == null || !Model.Any())
+    {
+        <div class="no-offers-message">
+            <h3>لا توجد عروض مقدمة</h3>
+            <p>
+                لم تقم بتقديم أي عرض حتى الآن.
+                يمكنك التوجه إلى صفحة المناقصات المتاحة وتقديم عرضك الأول.
+            </p>
+        </div>
+    }
+    else
+     {
+        <div class="offers-container" id="offersContainer">
+        
+            @foreach (var offer in Model)
+                {
+        
+            <div class="offer-card accepted">
+           
+
+                    <div class="offer-details" data-status="@(
+                                               offer.BidStatus == "مقبول" ? "accepted" :
+                                               offer.BidStatus == "مرفوض" ? "rejected" :
+                                               offer.BidStatus == "قيد المراجعة" ? "under_review" :
+                                               ""
+    )">
+                    <div class="offer-info">
+                        <h4>معلومات العرض المقدم</h4>
+                        <div class="info-grid">
+                            <div class="info-item">
+                                <span class="info-label">السعر المقترح</span>
+                                <span class="info-value">@offer.Price</span>
+                            </div>
+                            <div class="info-item">
+                                <span class="info-label">المدة الزمنية</span>
+                                <span class="info-value">@offer.TimeFrame</span>
+                            </div>
+
+                        </div>
+                    </div>
+
+                    <div class="technical-proposal">
+                        <h4>الوصف الفني</h4>
+                        <p class="proposal-text">
+                            @offer.TechnicalDescription
+                        </p>
+                    </div>
+                        <div class="offer-feedback">
+
+                            @if (@offer.BidStatus == "مقبول")
+                            {
+                                <h4>نتيجة التقييم</h4>
+                                <p class="feedback-text">
+                                    تهانينا، تم اختيار عرضكم كعرض فائز في هذه المناقصة. سيتم التواصل معكم من قبل الجهة المعنية لاستكمال الإجراءات اللازمة.
+                                </p>
+                            }
+                            @if (@offer.BidStatus == "مرفوض")
+                            {
+                                <h4>نتيجة التقييم</h4>
+                                <p class="feedback-text">
+                                    نود إعلامكم بأنه لم يتم اختيار هذا العرض ضمن العروض المقبولة لهذه المناقصة. نشكركم على اهتمامكم ومشاركتكم، ونتمنى لكم التوفيق في الفرص القادمة.
+                                </p>
+                            }
+                            @if (@offer.BidStatus == "قيد المراجعة")
+                            {
+                                <h4>عرضك لا يزال قيد المراجعة</h4>
+                               
+                            }
+
+                        </div>
+
+                   
+                </div>
+
+         
+            
+         
+            </div>
+        
+        
+            }
+        </div>
+        }
+    <script>
+        function filterOffers() {
+            var selectedStatus = document.getElementById("statusFilter").value;
+            var offers = document.querySelectorAll(".offer-details");
+
+            offers.forEach(function(offer) {
+                var offerStatus = offer.getAttribute("data-status");
+
+                if (selectedStatus === "" || offerStatus === selectedStatus) {
+                    offer.style.display = "block";
+                } else {
+                    offer.style.display = "none";
+                }
+            });
+        }
+    </script>
+
+    
+</main>

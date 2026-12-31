@@ -1,0 +1,113 @@
+﻿@{
+    Layout = "~/Views/Shared/_LayoutCompany.cshtml";
+}
+@model TenderWebsite.Models.Bid
+
+@{
+    var TenderData = ViewBag.Tenders as IEnumerable<TenderWebsite.Models.Tender>;
+}
+
+<!-- المحتوى الرئيسي -->
+<main class="main-content">
+    <div class="content-header">
+        <h2>تقديم عرض جديد</h2>
+        <p>املأ النموذج أدناه لتقديم عرضك على المناقصة</p>
+    </div>
+
+    <!-- معلومات المناقصة -->
+    <div class="tender-info-card">
+        @foreach (var t in TenderData)
+        {
+            <div class="tender-info-header">
+                <h3 id="tenderTitle">@t.Title</h3>
+                <span class="status status-active">@t.TenderStatus</span>
+            </div>
+            <div class="tender-info-details">
+    
+                <div class="info-item">
+                    <span class="info-label">نوع المناقصة:</span>
+                    <span class="info-value" id="tenderBudget">@t.type</span>
+                </div>
+                <div class="info-item">
+                    <span class="info-label">آخر موعد:</span>
+                    <span class="info-value" id="tenderDeadline">@t.LastSendDate</span>
+                </div>
+            </div>
+        }
+      
+    </div>
+
+    <!-- نموذج تقديم العرض -->
+    <div class="form-container">
+        <form id="offerForm" class="offer-form" action="/Company/AddOffer" method="post">
+            <!-- المعلومات الأساسية للعرض -->
+            <div class="form-section">
+                <h3 class="section-title">المعلومات الأساسية للعرض</h3>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="offerAmount" class="form-label">
+                            السعر المقترح *
+                        </label>
+                        @Html.TextBoxFor(model => model.Price, new { @placeholder = "ادخل السعر المقترح", @required = true, @class = "form-input" })
+
+                    </div>
+
+                    <div class="form-group">
+                        <label for="completionTime" class="form-label">
+                            المدة الزمنية (أيام) *
+                        </label>
+                        @Html.DropDownListFor(Model => Model.TimeFrame,
+
+                                 new SelectList(new[]
+                                 {
+
+                        new {Value = "", Text = "اختر المدة الزمنية للتنفيذ"},
+                        new {Value = "30", Text = "30 يوم"},
+                        new {Value = "45", Text = "45 يوم"},
+                        new {Value = "60", Text = "60 يوم"},
+                        new {Value = "90", Text = "90 يوم"},
+                        new {Value = "120", Text = "120 يوم"},
+                        }, "Value", "Text"),
+                                 new { @class = "form-input", @required = "required" })
+
+                    </div>
+                </div>
+
+
+            </div>
+
+            <!-- الوصف الفني -->
+            <div class="form-section">
+                <h3 class="section-title">الوصف الفني والمقترح</h3>
+
+                <div class="form-group">
+                    <label for="technicalProposal" class="form-label">
+                        الوصف الفني للمقترح *
+                    </label>
+                    @Html.TextAreaFor(model => model.TechnicalDescription, new { @placeholder = "قدم وصفاً فنياً للمقترح", @required = true, @class = "form-textarea" })
+
+                </div>
+                
+               
+            </div>
+
+
+
+
+
+            <!-- أزرار الإجراء -->
+            <div class="form-actions">
+                <a href="/Company/CreateOffer" type="button" class="btn-secondary">
+                    إلغاء
+                </a>
+                
+                <button type="submit" class="btn-primary">
+                    تقديم العرض
+                </button>
+            </div>
+            @ViewData["message"]
+        </form>
+    </div>
+</main>
+

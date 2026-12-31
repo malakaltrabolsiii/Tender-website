@@ -1,0 +1,1504 @@
+/* إعدادات عامة */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    text-decoration: none;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background-color: #f8f9fa;
+    color: #333;
+    direction: rtl;
+}
+
+.dashboard-container {
+    display: grid;
+    grid-template-areas: 
+        "navbar navbar"
+        "sidebar main";
+    grid-template-columns: 120px 1fr;
+    grid-template-rows: 70px 1fr;
+    min-height: 100vh;
+}
+
+/* الشريط العلوي */
+.top-navbar {
+    grid-area: navbar;
+    background: linear-gradient(135deg, #2c3e50, #34495e);
+    color: white;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0 2rem;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+    position: fixed;
+    width: 100%;
+    height: 70px;
+    z-index: 1000;
+}
+
+.nav-brand h1 {
+    font-size: 1.5rem;
+    font-weight: bold;
+}
+
+.user-info {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+}
+
+.user-name {
+    font-weight: 500;
+}
+
+
+
+/* الشريط الجانبي الجديد */
+.sidebar-new {
+    grid-area: sidebar;
+    background: white;
+    border-left: 1px solid #e0e0e0;
+    position: fixed;
+    right: 0;
+    top: 70px;
+    height: calc(100vh - 70px);
+    width: 280px;
+    display: flex;
+    flex-direction: column;
+    box-shadow: -2px 0 10px rgba(0,0,0,0.05);
+}
+
+/* معلومات المستخدم في الشريط الجانبي */
+.user-profile {
+    padding: 2rem 1.5rem 1.5rem;
+    border-bottom: 1px solid #e0e0e0;
+    text-align: center;
+}
+
+
+
+.user-details h3 {
+    color: #2c3e50;
+    font-size: 1.2rem;
+    margin-bottom: 0.3rem;
+}
+
+.user-details p {
+    color: #7f8c8d;
+    font-size: 0.9rem;
+}
+
+/* التنقل في الشريط الجانبي */
+.sidebar-nav {
+    flex: 1;
+    padding: 1rem 0;
+    /* overflow-y: auto; */
+}
+
+.nav-section {
+    margin-bottom: 1.5rem;
+}
+
+.nav-header {
+    padding: 0.5rem 1.5rem;
+    color: #7f8c8d;
+    font-size: 0.8rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.nav-list {
+    list-style: none;
+}
+
+.nav-item {
+    margin: 0.2rem 0;
+}
+
+.nav-link {
+    display: flex;
+    align-items: center;
+    padding: 0.8rem 1.5rem;
+    text-decoration: none;
+    color: #5d6d7e;
+    transition: all 0.3s ease;
+    border-right: 3px solid transparent;
+    font-weight: 500;
+}
+
+.nav-link:hover {
+    background: #f8f9fa;
+    color: #2c3e50;
+    border-right-color: #3498db;
+}
+
+.nav-item.active .nav-link {
+    background: #e8f4fd;
+    color: #3498db;
+    border-right-color: #3498db;
+}
+
+.nav-icon {
+    font-size: 1.3rem;
+    margin-left: 0.8rem;
+    width: 24px;
+    text-align: center;
+}
+
+.nav-text {
+    font-size: 0.95rem;
+}
+
+/* زر إنشاء مناقصة جديد */
+.create-tender .nav-link {
+    background: linear-gradient(135deg, #3498db, #2980b9);
+    color: white;
+    margin: 0.5rem 1rem;
+    border-radius: 10px;
+    border-right: none;
+    box-shadow: 0 2px 8px rgba(52, 152, 219, 0.3);
+}
+
+.create-tender .nav-link:hover {
+    background: linear-gradient(135deg, #2980b9, #2573a7);
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(52, 152, 219, 0.4);
+}
+
+/* قسم تسجيل الخروج */
+.sidebar-footer {
+    border-top: 1px solid #e0e0e0;
+    padding: 1rem 0;
+}
+
+.logout-item .nav-link {
+    color: #e74c3c;
+}
+
+.logout-item .nav-link:hover {
+    background: #fdedec;
+    color: #c0392b;
+    border-right-color: #e74c3c;
+}
+
+/* المحتوى الرئيسي */
+.main-content {
+    grid-area: main;
+    padding: 2rem;
+    margin-top: 70px;
+    margin-right: 280px;
+}
+
+.content-header {
+    margin-bottom: 2rem;
+}
+
+.content-header h2 {
+    color: #2c3e50;
+    font-size: 2rem;
+    margin-bottom: 0.5rem;
+}
+
+.content-header p {
+    color: #7f8c8d;
+    font-size: 1.1rem;
+}
+
+/* بطاقات الإحصائيات */
+.stats-cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 1.5rem;
+    margin-bottom: 3rem;
+}
+
+.stat-card {
+    background: white;
+    padding: 2rem;
+    border-radius: 12px;
+    box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+    display: flex;
+    align-items: center;
+    gap: 1.5rem;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.stat-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 15px rgba(0,0,0,0.15);
+}
+
+.card-icon {
+    width: 80px;
+    height: 80px;
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 2rem;
+}
+
+.card-icon.active {
+    background: #e8f6f3;
+    color: #27ae60;
+}
+
+.card-icon.evaluation {
+    background: #fef9e7;
+    color: #f39c12;
+}
+
+.card-icon.completed {
+    background: #e8f4fd;
+    color: #3498db;
+}
+
+.card-content h3 {
+    color: #2c3e50;
+    margin-bottom: 0.5rem;
+    font-size: 1.1rem;
+}
+
+.stat-number {
+    display: block;
+    font-size: 2.5rem;
+    font-weight: bold;
+    color: #2c3e50;
+    line-height: 1;
+}
+
+.stat-label {
+    color: #7f8c8d;
+    font-size: 0.9rem;
+}
+
+/* المناقصات الحديثة */
+.recent-tenders {
+    background: white;
+    border-radius: 12px;
+    box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+    padding: 2rem;
+    margin-bottom: 2rem;
+}
+
+.section-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 1.5rem;
+}
+
+.section-header h3 {
+    color: #2c3e50;
+    font-size: 1.5rem;
+}
+
+.view-all {
+    color: #3498db;
+    text-decoration: none;
+    font-weight: 500;
+}
+
+.view-all:hover {
+    text-decoration: underline;
+}
+
+.tenders-list {
+    display: grid;
+    gap: 1rem;
+}
+
+.tender-item {
+    padding: 1.5rem;
+    border: 1px solid #e0e0e0;
+    border-radius: 8px;
+    transition: all 0.3s ease;
+}
+
+.tender-item:hover {
+    border-color: #3498db;
+    box-shadow: 0 2px 8px rgba(52, 152, 219, 0.2);
+}
+
+.tender-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    margin-bottom: 1rem;
+}
+
+.tender-header h4 {
+    color: #2c3e50;
+    font-size: 1.1rem;
+    margin: 0;
+}
+
+.status {
+    padding: 0.3rem 0.8rem;
+    border-radius: 20px;
+    font-size: 0.8rem;
+    font-weight: bold;
+}
+
+.status.active {
+    background: #d4edda;
+    color: #155724;
+}
+
+.status.evaluation {
+    background: #fff3cd;
+    color: #856404;
+}
+
+.tender-details {
+    display: flex;
+    gap: 1.5rem;
+    flex-wrap: wrap;
+}
+
+.detail {
+    color: #7f8c8d;
+    font-size: 0.9rem;
+    display: flex;
+    align-items: center;
+    gap: 0.3rem;
+}
+.no-offers-message {
+    background: #f8f9fa;
+    padding: 40px;
+    text-align: center;
+    border-radius: 8px;
+    color: #555;
+}
+/* الإجراءات السريعة */
+.quick-actions {
+    background: white;
+    border-radius: 12px;
+    box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+    padding: 2rem;
+}
+
+.quick-actions h3 {
+    color: #2c3e50;
+    font-size: 1.5rem;
+    margin-bottom: 1.5rem;
+}
+
+.actions-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 1rem;
+}
+
+.action-btn {
+    background: white;
+    border: 2px solid #e0e0e0;
+    border-radius: 8px;
+    padding: 1.5rem;
+    text-align: center;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.5rem;
+    color: #2c3e50;
+    font-weight: 500;
+}
+
+.action-btn:hover {
+    border-color: #3498db;
+    background: #f8f9fa;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+}
+
+.action-icon {
+    font-size: 2rem;
+}
+
+/* النافذة المنبثقة */
+.modal {
+    display: none;
+    position: fixed;
+    z-index: 2000;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0,0,0,0.5);
+}
+
+.modal-content {
+    background-color: white;
+    margin: 5% auto;
+    padding: 2rem;
+    border-radius: 12px;
+    width: 90%;
+    max-width: 600px;
+    position: relative;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+}
+
+.close {
+    position: absolute;
+    left: 1rem;
+    top: 1rem;
+    font-size: 1.5rem;
+    cursor: pointer;
+    color: #7f8c8d;
+}
+
+.close:hover {
+    color: #2c3e50;
+}
+
+.modal-content h2 {
+    color: #2c3e50;
+    margin-bottom: 1.5rem;
+    text-align: center;
+}
+
+
+/* تصميم متجاوب */
+@media (max-width: 1024px) {
+    .dashboard-container {
+        grid-template-columns: 250px 1fr;
+    }
+    
+    .sidebar-new {
+        width: 250px;
+    }
+    
+    .main-content {
+        margin-right: 250px;
+    }
+}
+
+@media (max-width: 768px) {
+    .dashboard-container {
+        grid-template-areas: 
+            "navbar"
+            "main";
+        grid-template-columns: 1fr;
+    }
+    
+    .sidebar-new {
+        display: none; /* يمكن تحويله إلى قائمة منسدلة في النسخة المحمولة */
+    }
+    
+    .main-content {
+        margin-right: 0;
+        padding: 1rem;
+    }
+    
+    .stats-cards {
+        grid-template-columns: 1fr;
+    }
+    
+    .form-row {
+        grid-template-columns: 1fr;
+    }
+    
+    .actions-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 480px) {
+    .top-navbar {
+        padding: 0 1rem;
+    }
+    
+    .nav-brand h1 {
+        font-size: 1.2rem;
+    }
+    
+    .actions-grid {
+        grid-template-columns: 1fr;
+    }
+    
+    .tender-details {
+        flex-direction: column;
+        gap: 0.5rem;
+    }
+    
+    .tender-header {
+        flex-direction: column;
+        gap: 0.5rem;
+    }
+    
+    .stat-card {
+        flex-direction: column;
+        text-align: center;
+    }
+    
+    .user-profile {
+        padding: 1.5rem 1rem 1rem;
+    }
+    
+    .user-avatar-large {
+        width: 60px;
+        height: 60px;
+        font-size: 1.5rem;
+    }
+}
+/* === Footer === */
+.footer {
+  background: linear-gradient(135deg, #2c3e50, #34495e);
+  color: white;
+  text-align: center;
+  padding: 20px 0;
+  margin-top: 60px;
+}
+/* أنماط صفحة مناقصاتي */
+
+.my-tenders-container {
+    padding: 1rem 0;
+}
+
+.tenders-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+    gap: 1.5rem;
+}
+
+.tender-card {
+    background: white;
+    border-radius: 12px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+    padding: 1.5rem;
+    transition: all 0.3s ease;
+    border: 1px solid #e0e0e0;
+    position: relative;
+}
+
+.tender-card:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 15px rgba(0,0,0,0.15);
+}
+
+.tender-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    margin-bottom: 1rem;
+    padding-bottom: 1rem;
+    border-bottom: 2px solid #f8f9fa;
+}
+
+.tender-title {
+    color: #2c3e50;
+    font-size: 1.3rem;
+    margin: 0;
+    flex: 1;
+}
+
+.tender-status {
+    padding: 0.4rem 1rem;
+    border-radius: 20px;
+    font-size: 0.8rem;
+    font-weight: bold;
+    margin-right: 1rem;
+}
+
+.status-active {
+    background: #d4edda;
+    color: #155724;
+}
+
+.status-expired {
+    background: #f8d7da;
+    color: #721c24;
+}
+
+.status-draft {
+    background: #fff3cd;
+    color: #856404;
+}
+
+.tender-description {
+    color: #5d6d7e;
+    line-height: 1.6;
+    margin-bottom: 1.5rem;
+    font-size: 0.95rem;
+}
+
+.tender-details {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1rem;
+    margin-bottom: 1.5rem;
+    padding: 1rem;
+    background: #f8f9fa;
+    border-radius: 8px;
+}
+
+.detail-item {
+    display: flex;
+    flex-direction: column;
+}
+
+.detail-label {
+    font-weight: bold;
+    color: #2c3e50;
+    font-size: 0.9rem;
+    margin-bottom: 0.3rem;
+}
+
+.detail-value {
+    color: #5d6d7e;
+    font-size: 0.95rem;
+}
+
+.tender-actions {
+    display: flex;
+    gap: 0.8rem;
+    justify-content: flex-end;
+    padding-top: 1rem;
+    border-top: 1px solid #e0e0e0;
+}
+
+.btn-edit {
+    background: #3498db;
+    color: white;
+    border: none;
+    padding: 0.6rem 1.2rem;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 0.9rem;
+    transition: all 0.3s ease;
+}
+
+.btn-edit:hover {
+    background: #2980b9;
+    transform: translateY(-1px);
+}
+
+.btn-delete {
+    background: #e74c3c;
+    color: white;
+    border: none;
+    padding: 0.6rem 1.2rem;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 0.9rem;
+    transition: all 0.3s ease;
+}
+
+.btn-delete:hover {
+    background: #c0392b;
+    transform: translateY(-1px);
+}
+
+.btn-edit:disabled,
+.btn-delete:disabled {
+    background: #bdc3c7;
+    cursor: not-allowed;
+    transform: none;
+}
+
+.tender-meta {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    margin-top: 1rem;
+    padding-top: 1rem;
+    border-top: 1px solid #e0e0e0;
+    font-size: 0.85rem;
+    color: #7f8c8d;
+}
+
+.meta-item {
+    display: flex;
+    align-items: center;
+    gap: 0.3rem;
+}
+
+/* حالة عدم وجود مناقصات */
+.empty-state {
+    text-align: center;
+    padding: 4rem 2rem;
+    background: white;
+    border-radius: 12px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+    margin: 2rem 0;
+}
+
+.empty-icon {
+    font-size: 4rem;
+    margin-bottom: 1.5rem;
+    opacity: 0.5;
+}
+
+.empty-state h3 {
+    color: #2c3e50;
+    margin-bottom: 1rem;
+    font-size: 1.5rem;
+}
+
+.empty-state p {
+    color: #7f8c8d;
+    margin-bottom: 2rem;
+    font-size: 1.1rem;
+}
+
+/* تصميم متجاوب */
+@media (max-width: 768px) {
+    .tenders-grid {
+        grid-template-columns: 1fr;
+    }
+    
+    .tender-header {
+        flex-direction: column;
+        gap: 1rem;
+    }
+    
+    .tender-details {
+        grid-template-columns: 1fr;
+    }
+    
+    .tender-actions {
+        justify-content: center;
+    }
+}
+
+@media (max-width: 480px) {
+    .tender-actions {
+        flex-direction: column;
+    }
+    
+    .btn-edit,
+    .btn-delete {
+        width: 100%;
+        text-align: center;
+    }
+}
+/* أنماط نموذج إنشاء المناقصة */
+
+.form-container {
+    background: white;
+    border-radius: 12px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+    padding: 2rem;
+    margin-bottom: 2rem;
+}
+
+.form-section {
+    margin-bottom: 2.5rem;
+    padding-bottom: 2rem;
+    border-bottom: 1px solid #e0e0e0;
+}
+
+.form-section:last-of-type {
+    border-bottom: none;
+    margin-bottom: 1rem;
+}
+
+.section-title {
+    color: #2c3e50;
+    font-size: 1.3rem;
+    margin-bottom: 1.5rem;
+    padding-bottom: 0.5rem;
+    border-bottom: 2px solid #3498db;
+}
+
+.form-group {
+    margin-bottom: 1.5rem;
+}
+
+.form-label {
+    display: block;
+    margin-bottom: 0.5rem;
+    color: #2c3e50;
+    font-weight: 600;
+    font-size: 0.95rem;
+}
+
+.form-label::after {
+    content: " *";
+    color: #e74c3c;
+}
+
+.form-input,
+.form-select,
+.form-textarea {
+    width: 100%;
+    padding: 0.8rem 1rem;
+    border: 2px solid #e0e0e0;
+    border-radius: 8px;
+    font-size: 1rem;
+    transition: all 0.3s ease;
+    background: white;
+}
+
+.form-input:focus,
+.form-select:focus,
+.form-textarea:focus {
+    outline: none;
+    border-color: #3498db;
+    box-shadow: 0 0 0 3px rgba(52, 152, 219, 0.1);
+}
+
+.form-textarea {
+    resize: vertical;
+    min-height: 120px;
+    font-family: inherit;
+}
+
+.form-hint {
+    color: #7f8c8d;
+    font-size: 0.85rem;
+    margin-top: 0.5rem;
+    font-style: italic;
+}
+
+.form-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1.5rem;
+}
+
+/* مجموعة checkboxes */
+.checkbox-group {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 1rem;
+    margin-top: 0.5rem;
+}
+
+.checkbox-label {
+    display: flex;
+    align-items: center;
+    cursor: pointer;
+    padding: 0.5rem;
+    border-radius: 6px;
+    transition: background 0.3s ease;
+}
+
+.checkbox-label:hover {
+    background: #f8f9fa;
+}
+
+.checkbox-label input[type="checkbox"] {
+    margin-left: 0.5rem;
+    width: 18px;
+    height: 18px;
+    cursor: pointer;
+}
+
+/* أزرار النموذج */
+.form-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 1rem;
+    margin-top: 2rem;
+    padding-top: 2rem;
+    border-top: 1px solid #e0e0e0;
+}
+
+.btn-outline {
+    background: transparent;
+    border: 2px solid #6d6d6d;
+    color: #6d6d6d;
+    padding: 0.8rem 1.5rem;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 1rem;
+    transition: all 0.3s ease;
+}
+.btn-secondary {
+    background: transparent;
+    border: 2px solid #db3434;
+    color: #db3434;
+    padding: 0.8rem 1.5rem;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 1rem;
+    transition: all 0.3s ease;
+}
+.btn-primary {
+    background: transparent;
+    border: 2px solid #3498db;
+    color: #3498db;
+    padding: 0.8rem 1.5rem;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 1rem;
+    transition: all 0.3s ease;
+}
+
+.btn-outline:hover {
+    background: #6d6d6d;
+    color: white;
+}
+.btn-secondary:hover {
+    background: #db3434;
+    color: white;
+}
+.btn-primary:hover {
+    background: #3498db;
+    color: white;
+}
+
+/* نافذة التأكيد */
+.confirmation-icon {
+    font-size: 4rem;
+    text-align: center;
+    margin-bottom: 1rem;
+}
+
+.confirmation-actions {
+    display: flex;
+    gap: 1rem;
+    justify-content: center;
+    margin-top: 2rem;
+}
+
+.confirmation-actions .btn-primary,
+.confirmation-actions .btn-outline {
+    min-width: 160px;
+}
+
+/* تحسينات للاستجابة */
+@media (max-width: 768px) {
+    .form-container {
+        padding: 1.5rem;
+        margin: 0 -1rem;
+        border-radius: 0;
+    }
+    
+    .form-row {
+        grid-template-columns: 1fr;
+    }
+    
+    .form-actions {
+        flex-direction: column;
+    }
+    
+    .confirmation-actions {
+        flex-direction: column;
+    }
+    
+    .checkbox-group {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 480px) {
+    .form-container {
+        padding: 1rem;
+    }
+    
+    .section-title {
+        font-size: 1.1rem;
+    }
+    
+    .form-input,
+    .form-select,
+    .form-textarea {
+        padding: 0.7rem 0.8rem;
+    }
+}
+/* أنماط صفحة إدارة العروض للجهة */
+
+/* ملخص المناقصة */
+.tender-summary-card {
+    background: white;
+    border-radius: 12px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+    padding: 1.5rem;
+    margin-bottom: 2rem;
+    border-left: 4px solid #3498db;
+}
+
+.tender-summary-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 1rem;
+    padding-bottom: 1rem;
+    border-bottom: 1px solid #e0e0e0;
+}
+
+    .tender-summary-header h3 {
+        color: #2c3e50;
+        margin: 0;
+        flex: 1;
+    }
+
+.tender-summary-details {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 1rem;
+}
+
+.summary-item {
+    display: flex;
+    flex-direction: column;
+}
+
+.summary-label {
+    font-weight: bold;
+    color: #2c3e50;
+    font-size: 0.9rem;
+    margin-bottom: 0.3rem;
+}
+
+.summary-value {
+    color: #5d6d7e;
+    font-size: 1rem;
+    font-weight: 600;
+}
+
+/* أدوات الإدارة */
+.action-buttons {
+    display: flex;
+    gap: 1rem;
+    align-items: center;
+}
+
+.btn-icon {
+    margin-left: 0.3rem;
+    font-size: 1.1rem;
+}
+
+/* حاوية إدارة العروض */
+.offers-management-container {
+    display: grid;
+    gap: 1.5rem;
+    margin-bottom: 2rem;
+}
+
+/* بطاقة إدارة العرض */
+.offer-management-card {
+    background: white;
+    border-radius: 12px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+    padding: 1.5rem;
+    position: relative;
+    transition: all 0.3s ease;
+    border: 2px solid #e0e0e0;
+}
+
+    .offer-management-card:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 4px 15px rgba(0,0,0,0.15);
+    }
+
+    .offer-management-card.pending {
+        border-color: #f39c12;
+    }
+
+    .offer-management-card.shortlisted {
+        border-color: #f1c40f;
+    }
+
+    .offer-management-card.accepted {
+        border-color: #27ae60;
+    }
+
+    .offer-management-card.rejected {
+        border-color: #e74c3c;
+        opacity: 0.8;
+    }
+
+/* الشارات */
+.shortlisted-badge,
+.accepted-badge {
+    position: absolute;
+    top: -12px;
+    left: 20px;
+    padding: 0.3rem 1rem;
+    border-radius: 20px;
+    font-size: 0.8rem;
+    font-weight: bold;
+    z-index: 1;
+}
+
+.shortlisted-badge {
+    background: linear-gradient(135deg, #f1c40f, #f39c12);
+    color: white;
+}
+
+.accepted-badge {
+    background: linear-gradient(135deg, #27ae60, #219a52);
+    color: white;
+}
+
+/* رأس بطاقة العرض */
+.offer-management-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    margin-bottom: 1.5rem;
+    padding-bottom: 1rem;
+    border-bottom: 1px solid #e0e0e0;
+}
+
+.company-info {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+}
+
+.company-avatar {
+    width: 50px;
+    height: 50px;
+    background: linear-gradient(135deg, #3498db, #2980b9);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: bold;
+    font-size: 1.2rem;
+    color: white;
+}
+
+.company-details {
+    flex: 1;
+}
+
+.company-name {
+    color: #2c3e50;
+    margin: 0 0 0.3rem 0;
+    font-size: 1.1rem;
+}
+
+.company-rating {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.stars {
+    color: #f39c12;
+    font-size: 0.9rem;
+}
+
+.rating-score {
+    color: #7f8c8d;
+    font-size: 0.8rem;
+}
+
+/* حالة العرض */
+.offer-status-badge {
+    padding: 0.5rem 1rem;
+    border-radius: 20px;
+    font-size: 0.8rem;
+    font-weight: bold;
+    white-space: nowrap;
+}
+
+    .offer-status-badge.pending {
+        background: #fff3cd;
+        color: #856404;
+    }
+
+    .offer-status-badge.shortlisted {
+        background: #fef9e7;
+        color: #8a6d3b;
+    }
+
+    .offer-status-badge.accepted {
+        background: #d4edda;
+        color: #155724;
+    }
+
+    .offer-status-badge.rejected {
+        background: #f8d7da;
+        color: #721c24;
+    }
+
+/* محتوى العرض */
+.offer-management-content {
+    margin-bottom: 1.5rem;
+}
+
+.offer-main-info {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 1.5rem;
+    margin-bottom: 1.5rem;
+    padding: 1rem;
+    background: #f8f9fa;
+    border-radius: 8px;
+}
+
+.offer-price,
+.offer-duration,
+.offer-warranty {
+    display: flex;
+    flex-direction: column;
+}
+
+.price-label,
+.duration-label,
+.warranty-label {
+    font-weight: bold;
+    color: #2c3e50;
+    font-size: 0.9rem;
+    margin-bottom: 0.3rem;
+}
+
+.price-value,
+.duration-value,
+.warranty-value {
+    color: #5d6d7e;
+    font-size: 1rem;
+    font-weight: 600;
+}
+
+.price-difference {
+    font-size: 0.8rem;
+    margin-top: 0.2rem;
+    padding: 0.2rem 0.5rem;
+    border-radius: 10px;
+    align-self: flex-start;
+}
+
+    .price-difference.positive {
+        background: #d4edda;
+        color: #155724;
+    }
+
+    .price-difference.negative {
+        background: #f8d7da;
+        color: #721c24;
+    }
+
+
+
+/* الملخص الفني */
+.technical-summary {
+    margin-bottom: 1.5rem;
+    padding: 1rem;
+    background: #f8f9fa;
+    border-radius: 8px;
+}
+
+    .technical-summary h5 {
+        color: #2c3e50;
+        margin: 0 0 0.8rem 0;
+        font-size: 1rem;
+    }
+
+.summary-text {
+    color: #5d6d7e;
+    line-height: 1.6;
+    margin: 0;
+}
+
+
+
+/* أسباب الرفض والقبول */
+.rejection-reason,
+.acceptance-details {
+    margin-bottom: 1.5rem;
+    padding: 1rem;
+    background: #f8f9fa;
+    border-radius: 8px;
+}
+
+    .rejection-reason h5,
+    .acceptance-details h5 {
+        color: #2c3e50;
+        margin: 0 0 0.8rem 0;
+        font-size: 1rem;
+    }
+
+.reason-text,
+.details-text {
+    color: #5d6d7e;
+    line-height: 1.6;
+    margin: 0;
+}
+
+/* أزرار الإدارة */
+.offer-management-actions {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding-top: 1.5rem;
+    border-top: 1px solid #e0e0e0;
+}
+
+.decision-buttons {
+    display: flex;
+    gap: 0.5rem;
+}
+
+.btn-view-details,
+.btn-view-contract,
+.btn-contact,
+.btn-reconsider {
+    background: transparent;
+    border: 2px solid #3498db;
+    color: #3498db;
+    padding: 0.6rem 1.2rem;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 0.9rem;
+    display: flex;
+    align-items: center;
+    gap: 0.3rem;
+}
+
+.btn-view-contract {
+    border-color: #27ae60;
+    color: #27ae60;
+}
+
+.btn-contact {
+    border-color: #9b59b6;
+    color: #9b59b6;
+}
+
+.btn-reconsider {
+    border-color: #f39c12;
+    color: #f39c12;
+}
+
+.btn-reject,
+.btn-shortlist,
+.btn-accept {
+    padding: 0.6rem 1.2rem;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 0.9rem;
+    border: none;
+    display: flex;
+    align-items: center;
+    gap: 0.3rem;
+}
+
+.btn-reject {
+    background: #e74c3c;
+    color: white;
+}
+
+.btn-shortlist {
+    background: #f39c12;
+    color: white;
+}
+
+.btn-accept {
+    background: #27ae60;
+    color: white;
+}
+
+/* الملخص الإحصائي */
+.summary-statistics {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 1rem;
+    background: white;
+    padding: 1.5rem;
+    border-radius: 12px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+    margin-top: 2rem;
+}
+
+.statistic-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    padding: 1rem;
+    background: #f8f9fa;
+    border-radius: 8px;
+}
+
+.statistic-label {
+    font-weight: bold;
+    color: #2c3e50;
+    font-size: 0.9rem;
+    margin-bottom: 0.5rem;
+}
+
+.statistic-value {
+    color: #3498db;
+    font-size: 1.2rem;
+    font-weight: bold;
+}
+
+/* نافذة إعلان النتيجة */
+.announcement-form {
+    padding: 1rem 0;
+}
+
+    .announcement-form .form-group {
+        margin-bottom: 1.5rem;
+    }
+
+    .announcement-form label {
+        display: block;
+        margin-bottom: 0.5rem;
+        color: #2c3e50;
+        font-weight: 500;
+    }
+
+/* تصميم متجاوب */
+@media (max-width: 768px) {
+    .offer-management-header {
+        flex-direction: column;
+        gap: 1rem;
+    }
+
+    .offer-status-badge {
+        align-self: flex-start;
+    }
+
+    .offer-main-info {
+        grid-template-columns: 1fr;
+    }
+
+    .offer-management-actions {
+        flex-direction: column;
+        gap: 1rem;
+    }
+
+    .decision-buttons {
+        width: 100%;
+        flex-direction: column;
+    }
+
+    .action-buttons {
+        flex-direction: column;
+        width: 100%;
+        gap: 0.5rem;
+    }
+
+    .management-tools {
+        flex-direction: column;
+        gap: 1rem;
+    }
+
+    .summary-statistics {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 480px) {
+    .company-info {
+        flex-direction: column;
+        text-align: center;
+    }
+
+
+
+
+
+    .shortlisted-badge,
+    .accepted-badge {
+        position: relative;
+        top: 0;
+        left: 0;
+        align-self: flex-start;
+        margin-bottom: 0.5rem;
+    }
+}

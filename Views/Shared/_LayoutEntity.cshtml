@@ -1,0 +1,87 @@
+﻿<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>منصة المناقصات</title>
+    <link rel="stylesheet" href="~/client-style.css">
+</head>
+<body>
+    <!-- الهيكل الرئيسي -->
+    <div class="dashboard-container">
+        <!-- الشريط العلوي -->
+        <header class="top-navbar">
+            <div class="nav-brand">
+                <h1>منصة المناقصات</h1>
+            </div>
+            @* <div class="user-info"> *@
+            @*     <span class="user-name">وزارة التعليم</span> *@
+
+            @* </div> *@
+        </header>
+
+        <!-- الشريط الجانبي الجديد -->
+        <aside class="sidebar-new">
+           
+
+            <!-- قائمة التنقل -->
+            <nav class="sidebar-nav">
+                <div class="nav-section">
+                    <div class="nav-header">القائمة الرئيسية</div>
+                    <ul class="nav-list">
+                        <li class="nav-item active">
+                            <a href="/Entity/EntityDashboard" class="nav-link">
+                                <span class="nav-icon">📊</span>
+                                <span class="nav-text">الصفحة الرئيسية</span>
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a href="/Entity/MyTenders" class="nav-link">
+                                <span class="nav-icon">📋</span>
+                                <span class="nav-text">مناقصاتي</span>
+                            </a>
+                        </li>
+                        
+                    </ul>
+                </div>
+
+                <div class="nav-section">
+                    <div class="nav-header">الإجراءات</div>
+                    <ul class="nav-list">
+                        <li class="nav-item create-tender">
+                            <a href="/Entity/CreateTender" class="nav-link">
+                                <span class="nav-icon">➕</span>
+                                <span class="nav-text">إنشاء مناقصة جديدة</span>
+                            </a>
+                        </li>
+                    </ul>
+                </div>
+            </nav>
+
+            <!-- قسم الإعدادات وتسجيل الخروج -->
+            <div class="sidebar-footer">
+                <div class="nav-section">
+                    <ul class="nav-list">
+                        <li class="nav-item logout-item">
+                            <a href="/Entity/LogOut" class="nav-link logout-btn">
+                                <span class="nav-icon">🚪</span>
+                                <span class="nav-text">تسجيل الخروج</span>
+                            </a>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </aside>
+        @RenderBody();
+    </div>
+
+     
+    <!-- تذييل الصفحة -->
+    <footer class="footer">
+        <div class="container">
+            <p>© 2025 جميع الحقوق محفوظة - منصة المناقصات</p>
+        </div>
+    </footer>
+    <script src="~/client-script.js"></script>
+</body>
+</html>

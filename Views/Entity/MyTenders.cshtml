@@ -1,0 +1,43 @@
+﻿@model IEnumerable<TenderWebsite.Models.Tender>
+@{
+    Layout = "~/Views/Shared/_LayoutEntity.cshtml";
+}
+
+
+<main class="main-content">
+
+<!-- المناقصات الحديثة -->
+<div class="recent-tenders">
+    <div class="section-header">
+        <h3>أحدث المناقصات</h3>
+        
+    </div>
+  
+    <div class="tenders-list">
+            @foreach (var tender in Model)
+            {
+                
+        <div class="tender-item">
+            <div class="tender-header">
+                   
+                        <h4>@tender.Title</h4>
+                        @if (@tender.TenderStatus=="نشطة"){
+                               <span class="status-active">نشطة</span>}
+                        @if (@tender.TenderStatus == "منتهية")
+                        {
+                            <span class="status-expired">منتهية</span>
+                        }
+                       
+            </div>
+            <div class="tender-details">
+               <span class="detail">📅 @tender.LastSendDate</span>
+                <span class="detail">📅 @tender.TimeFrame</span>
+                        <a class="detail" href="/Entity/ShowOffers?TenderId=@tender.TenderId">👥 عرض العروض</a>
+            </div>
+        </div>
+            }
+       
+    </div>
+                   
+</div>
+</main>

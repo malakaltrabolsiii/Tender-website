@@ -1,0 +1,43 @@
+﻿@{
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+@model TenderWebsite.Models.User
+
+ <!-- قسم تسجيل الدخول -->
+<section class="login-page">
+    <div class="container">
+        <div class="login-header">
+            <h1>تسجيل الدخول</h1>
+            <p>أدخل بياناتك للوصول إلى حسابك</p>
+        </div>
+         
+        <div class="login-form-container">
+            <form action="/Home/Login" method="post">
+                <div class="form-group">
+                    <label for="loginName">البريد الإلكتروني</label>
+                    @Html.TextBoxFor(model => model.Email, new { @placeholder = "ادخل البريد الإلكتروني", @required = true, @class = "form-control" })
+                </div>
+
+                <div class="form-group">
+                    <label for="loginPassword">كلمة المرور</label>
+                    @Html.PasswordFor(model => model.Password, new { @placeholder = "ادخل كلمة المرور", @required = true, @class = "form-control" })
+                </div>
+
+
+
+                <button type="submit" class="submit-btn">تسجيل الدخول</button>
+            </form>
+
+            <!-- رسالة الخطأ -->
+            @if (ViewData["message"] != null)
+            {
+                <p style="color: red; margin-top: 10px;">@ViewData["message"]</p>
+            }
+
+
+            <div class="register-link">
+                <p>ليس لديك حساب؟ <a href="/Home/CreateAccount">أنشئ حساب جديد من هنا</a></p>
+            </div>
+        </div>
+    </div>
+</section>

@@ -1,0 +1,39 @@
+﻿@model IEnumerable<TenderWebsite.Models.Bid>
+@{
+    Layout = "~/Views/Shared/_LayoutEntity.cshtml";
+}
+
+<!-- المحتوى الرئيسي -->
+<main class="main-content">
+    <div class="content-header">
+        <h2>لوحة التحكم</h2>
+    
+    </div>
+
+    <!-- بطاقات الإحصائيات -->
+    <div class="stats-cards">
+        <div class="stat-card">
+            <div class="card-icon active">📊</div>
+            <div class="card-content">
+                <h3>المناقصات النشطة</h3>
+                <span class="stat-number">@ViewBag.ActiveTendersCount</span>
+                <span class="stat-label">مناقصة حالياً</span>
+            </div>
+        </div>
+
+       
+
+        <div class="stat-card">
+            <div class="card-icon completed">✅</div>
+            <div class="card-content">
+                <h3>المناقصات المنتهية</h3>
+                <span class="stat-number">@ViewBag.inActiveTendersCount</span>
+                <span class="stat-label">مناقصة منتهية</span>
+            </div>
+        </div>
+    </div>
+
+  
+
+
+</main>

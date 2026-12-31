@@ -1,0 +1,40 @@
+﻿<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>منصة المناقصات</title>
+    <link rel="stylesheet" href="~/style.css">
+    <link rel="stylesheet" href="~/client-style.css">
+</head>
+<body>
+    <!-- شريط التنقل -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-logo">
+                <a href="index.html">مناقصات</a>
+            </div>
+            <ul class="nav-menu">
+                <li class="nav-item">
+                    <a href="/Admin/AdminDashboard" class="nav-link">الرئيسية</a>
+                </li>
+               
+                <li class="nav-item">
+                    <a href="/Admin/LogOut" id="logoutBtn" class="nav-link">تسجيل الخروج</a>
+                </li>
+            </ul>
+        </div>
+    </nav>
+
+    @RenderBody();
+
+    <!-- تذييل الصفحة -->
+    <footer class="footer">
+        <div class="container">
+            <p>© 2025 جميع الحقوق محفوظة - منصة المناقصات الحكومية</p>
+        </div>
+    </footer>
+
+    @* <script src="~/script.js"></script> *@
+</body>
+</html>

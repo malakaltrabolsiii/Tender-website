@@ -1,0 +1,59 @@
+﻿@model IEnumerable<TenderWebsite.Models.User>
+@{
+    Layout = "~/Views/Shared/_LayoutAdmin.cshtml";
+}
+
+
+<!-- صفحة إدارة المستخدمين -->
+<section class="user-management">
+    <div class="container">
+        <div class="page-header">
+            <h1>إدارة حسابات المستخدمين</h1>
+            <p>إدارة وتفعيل وإلغاء حسابات المستخدمين المسجلين في النظام</p>
+        </div>
+
+       
+
+        <!-- جدول المستخدمين -->
+        <div class="users-table-container">
+            <table class="users-table">
+                <thead>
+                    <tr>
+
+                        <th>البريد الإلكتروني</th>
+                        <th>نوع المستخدم</th>
+                        <th>اسم الجهة/الشركة</th>
+                        <th>رقم الهاتف</th>
+
+                        <th>الإجراءات</th>
+                    </tr>
+                </thead>
+                <tbody>
+                   
+                        @foreach (var user in Model)
+                        {
+                        <tr>
+
+                            <td>@user.Email</td>
+                            <td>@user.UserType</td>
+                            <td>@user.Name</td>
+                            <td>@user.Phone</td>
+
+                            <td>
+
+                                <a class="btn-danger"
+                                   href="/Admin/DeleteUser/@user.UserId"
+                                   onclick="return confirm('هل أنت متأكد من حذف هذا المستخدم؟ سيتم حذف جميع بياناته نهائيًا');">
+                                    حذف المستخدم
+                                </a>
+                            </td>
+                        </tr>
+                        }
+         
+                </tbody>
+            </table>
+        </div>
+
+       
+    </div>
+</section>
